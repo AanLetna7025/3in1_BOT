@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="center">
+  <h1>Ask me</h1>
+  <form id="chatForm">
+    <input type="text" id="prompt" name="prompt" placeholder="Type your message..." required>
+    <button type="submit">Send</button>
+  </form>
+  <div id="chatBox" class="box"></div>
+  <a href="/" class="back">⬅ Back</a>
+
+  <script>
+    document.getElementById("chatForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const prompt = document.getElementById("prompt").value;
+      if (!prompt) return;
+
+      document.getElementById("chatBox").innerHTML += `<p><strong>You:</strong> ${prompt}</p>`;
+      document.getElementById("prompt").value = "";
+
+      const response = await fetch("/chat", {
+        method: "POST",
+        body: new URLSearchParams({ prompt })
+      });
+      const data = await response.json();
+      document.getElementById("chatBox").innerHTML += `<p><strong>Bot:</strong> ${data.response.replace(/\n/g, "<br>")}</p>`;
+    });
+  </script>
+</body>
+</html>

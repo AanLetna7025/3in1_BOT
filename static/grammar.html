@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grammar Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="center">
+  <h1>Grammar Corrector</h1>
+  <form id="grammarForm">
+    <textarea id="text" name="text" rows="5" placeholder="Enter text to correct..." required></textarea>
+    <button type="submit">Correct</button>
+  </form>
+  <div id="output" class="box"></div>
+  <a href="/" class="back">⬅ Back</a>
+
+  <script>
+    document.getElementById("grammarForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const text = document.getElementById("text").value;
+      const response = await fetch("/grammar", {
+        method: "POST",
+        body: new URLSearchParams({ text })
+      });
+      const data = await response.json();
+      document.getElementById("output").innerHTML = `<p><strong>Corrected:</strong><br>${data.response.replace(/\n/g, "<br>")}</p>`;
+    });
+  </script>
+</body>
+</html>

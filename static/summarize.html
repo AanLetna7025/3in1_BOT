@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Summarizer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="center">
+  <h1>Summarizer</h1>
+  <form id="summaryForm">
+    <textarea id="text" name="text" rows="5" placeholder="Enter text to summarize..." required></textarea>
+    <button type="submit">Summarize</button>
+  </form>
+  <div id="output" class="box"></div>
+  <a href="/" class="back">⬅ Back</a>
+
+  <script>
+    document.getElementById("summaryForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const text = document.getElementById("text").value;
+      const response = await fetch("/summarize", {
+        method: "POST",
+        body: new URLSearchParams({ text })
+      });
+      const data = await response.json();
+      document.getElementById("output").innerHTML = `<p><strong>Summary:</strong><br>${data.response.replace(/\n/g, "<br>")}</p>`;
+    });
+  </script>
+</body>
+</html>
